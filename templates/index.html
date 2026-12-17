@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automatic Data Visualization and Analytics System— Import</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+  <div class="app-shell landing-shell">
+
+    <header class="brandbar">
+
+      <div class="brand">
+        <div class="brand-icon">📊</div>
+        <div>
+          <h1> Automatic Data Visualization and Analytics System</h1>
+        </div>
+      </div>
+
+      <!-- Dynamic Steps -->
+      <div class="steps">
+
+        <span class="{% if active_step == 1 %}active{% endif %}">
+          1. Import &amp; Study
+        </span>
+
+        <span class="{% if active_step == 2 %}active{% endif %}">
+          2. KPI Scores
+        </span>
+
+        <span class="{% if active_step == 3 %}active{% endif %}">
+          3. Visualizations
+        </span>
+
+      </div>
+
+    </header>
+
+
+    <main class="import-page">
+
+      <section class="panel import-panel">
+
+        <div class="panel-title">
+          <div>
+            <h2>Dataset Management &amp; Upload</h2>
+            <p>
+              Upload a file or paste CSV data to start automatic analysis.
+            </p>
+          </div>
+        </div>
+
+
+        <div class="import-grid">
+
+          <!-- Upload Dataset -->
+          <label class="dropzone" for="fileInput">
+
+            <div class="upload-icon">↑</div>
+
+            <h3>Upload your dataset</h3>
+
+            <p>
+              CSV · TSV · TXT · Excel · JSON · JSONL · Parquet · XML
+            </p>
+
+            <small>
+              Maximum file size: 50 MB
+            </small>
+
+            <input
+              id="fileInput"
+              type="file"
+              accept=".csv,.tsv,.txt,.xlsx,.xls,.json,.jsonl,.parquet,.xml"
+            >
+
+          </label>
+
+
+          <!-- Paste CSV -->
+          <div class="paste-card">
+
+            <h3>Or paste CSV data</h3>
+
+            <textarea
+              id="sampleData"
+              placeholder="Month,Sales,Expenses,Profit,Customers,Rating
+Jan,4000,2400,1600,240,4.5
+Feb,3000,1398,1602,210,4.2
+Mar,9800,2000,7800,450,4.8"></textarea>
+
+            <button
+              class="button"
+              onclick="loadSample()">
+              Process &amp; Save Data
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <div id="status" class="status"></div>
+
+      </section>
+
+
+      <!-- Supported Formats -->
+      <section class="format-strip">
+
+        <strong>Supported formats</strong>
+
+        <span>CSV</span>
+        <span>TSV/TXT</span>
+        <span>XLSX/XLS</span>
+        <span>JSON/JSONL</span>
+        <span>Parquet</span>
+        <span>XML</span>
+
+      </section>
+
+    </main>
+
+  </div>
+
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>

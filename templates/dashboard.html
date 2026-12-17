@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <title>Automatic Data Visualization and Analytics System</title>
+
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+
+</head>
+
+
+<body>
+
+<div class="app-shell">
+
+  <!-- ================= HEADER ================= -->
+
+  <header class="brandbar sticky">
+
+    <div class="brand">
+
+      <div class="brand-icon">📊</div>
+
+      <div>
+        <h1>
+           Automatic Data Visualization and Analytics System
+        </h1>
+      </div>
+
+    </div>
+
+
+    <!-- Dynamic Dashboard Steps -->
+
+    <div class="steps">
+
+      <button
+        class="step active"
+        data-target="importSection">
+        1. Import &amp; Study
+      </button>
+
+
+      <button
+        class="step"
+        data-target="kpiSection">
+        2. KPI Scores
+      </button>
+
+
+      <button
+        class="step"
+        data-target="visualSection">
+        3. Visualizations
+      </button>
+
+    </div>
+
+  </header>
+
+
+
+  <!-- ================= MAIN DASHBOARD ================= -->
+
+  <main class="dashboard">
+
+
+    <!-- ================= IMPORT SECTION ================= -->
+
+    <section
+      id="importSection"
+      class="panel hero-panel">
+
+      <div class="panel-title">
+
+        <div>
+
+          <h2>
+            Dataset Management &amp; Upload
+          </h2>
+
+          <p>
+            <span id="filename">
+              Loading dataset...
+            </span>
+            · Edit data below and all analysis updates from the new values.
+          </p>
+
+        </div>
+
+
+        <a
+          href="/"
+          class="button secondary">
+          Upload New Dataset
+        </a>
+
+      </div>
+
+
+      <div class="import-grid compact">
+
+
+        <!-- Upload Another File -->
+
+        <label
+          class="dropzone compact-drop"
+          for="dashboardFileInput">
+
+          <div class="upload-icon small">
+            ↑
+          </div>
+
+          <strong>
+            Upload another file
+          </strong>
+
+          <span>
+            CSV, TSV, TXT, Excel, JSON, JSONL, Parquet, XML
+          </span>
+
+          <input
+            id="dashboardFileInput"
+            type="file"
+            accept=".csv,.tsv,.txt,.xlsx,.xls,.json,.jsonl,.parquet,.xml">
+
+        </label>
+
+
+
+        <!-- Quick Tools -->
+
+        <div class="quick-tools">
+
+          <button
+            class="button secondary"
+            onclick="cleanData()">
+            Clean Dataset
+          </button>
+
+
+          <div class="download-row">
+
+            <button
+              class="button"
+              onclick="downloadData('csv')">
+              Download CSV
+            </button>
+
+            <button
+              class="button"
+              onclick="downloadData('xlsx')">
+              Download Excel
+            </button>
+
+            <button
+              class="button secondary"
+              onclick="downloadData('json')">
+              Download JSON
+            </button>
+
+            <button
+              class="button"
+              onclick="exportForPowerBI()"
+              title="Download the current dataset as a CSV for Power BI Desktop">
+              Visualize in Power BI ↗
+            </button>
+
+          </div>
+
+          <p class="muted" style="margin-top:10px;">Power BI option downloads your current dataset as a CSV. Open Power BI Desktop → Get data → Text/CSV to build your report.</p>
+
+        </div>
+
+      </div>
+
+
+      <div
+        id="editStatus"
+        class="status">
+      </div>
+
+    </section>
+
+
+
+    <!-- ================= KPI SECTION ================= -->
+
+    <section
+      id="kpiSection"
+      class="section-block">
+
+      <div class="section-heading">
+
+        <div>
+
+          <h2>
+            Key Performance Indicators (KPI Scores)
+          </h2>
+
+          <p>
+            Automatically recalculated whenever the dataset changes.
+          </p>
+
+        </div>
+
+
+        <button
+          class="button secondary"
+          onclick="refreshAll()">
+          ↻ Refresh Analysis
+        </button>
+
+      </div>
+
+
+      <div
+        class="cards"
+        id="kpis">
+      </div>
+
+    </section>
+
+
+
+    <!-- ================= DATASET OVERVIEW ================= -->
+
+    <section class="panel">
+
+      <div class="panel-title">
+
+        <div>
+
+          <h2>
+            Dataset Overview
+          </h2>
+
+          <p>
+            Structure, quality and column-level profile.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div
+        id="summary"
+        class="summary">
+      </div>
+
+
+      <div
+        id="profileTable"
+        class="profile-grid">
+      </div>
+
+    </section>
+
+
+
+    <!-- ================= VISUALIZATION SECTION ================= -->
+
+    <section
+      id="visualSection"
+      class="section-block">
+
+      <div class="section-heading">
+
+        <div>
+
+          <h2>
+            Multi-Graph Visualizer &amp; Builder
+          </h2>
+
+          <p>
+            Create multiple chart types from any compatible columns.
+          </p>
+
+        </div>
+
+
+        <button
+          class="button"
+          onclick="addGraphWidget()">
+          ＋ Add Graph Widget
+        </button>
+
+      </div>
+
+
+      <div
+        id="graphs"
+        class="graph-stack">
+      </div>
+
+    </section>
+
+
+
+    <!-- ================= INSIGHTS + ML ================= -->
+
+    <section class="two-col">
+
+
+      <!-- Data Insights -->
+
+      <div class="panel">
+
+        <div class="panel-title">
+
+          <div>
+
+            <h2>
+              Data Insights
+            </h2>
+
+            <p>
+              Automatic observations from the current data.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <ul
+          id="insights"
+          class="insights">
+        </ul>
+
+      </div>
+
+
+
+      <!-- Machine Learning -->
+
+      <div class="panel">
+
+        <div class="panel-title">
+
+          <div>
+
+            <h2>
+              Machine Learning Analysis
+            </h2>
+
+            <p>
+              K-Means clustering on numeric features.
+            </p>
+
+          </div>
+
+
+          <button
+            class="button"
+            onclick="loadMLSummary()">
+            Run ML Analysis
+          </button>
+
+        </div>
+
+
+        <div
+          id="mlResult"
+          class="result-box">
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ================= DATA EXPLORER ================= -->
+
+    <section class="panel">
+
+      <div class="panel-title explorer-head">
+
+        <div>
+
+          <h2>
+            Editable Data Explorer
+          </h2>
+
+          <p>
+            Double-click a cell, change its value, then press Enter
+            or click Save. Changes immediately affect KPIs, insights
+            and charts.
+          </p>
+
+        </div>
+
+
+        <div class="explorer-actions">
+
+          <input
+            id="searchInput"
+            placeholder="Search dataset..."
+            oninput="filterRows()">
+
+
+          <button
+            class="button"
+            onclick="addRow()">
+            ＋ Add Row
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <div class="table-note">
+
+        Showing up to 200 rows.
+        Use the search box to find records.
+        Each row also has a Delete action.
+
+      </div>
+
+
+      <div class="table-wrap">
+
+        <table>
+
+          <thead id="tableHead"></thead>
+
+          <tbody id="tableBody"></tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+
+  </main>
+
+</div>
+
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+
+<!-- ================= STEP NAVIGATION ================= -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const steps = document.querySelectorAll(".step");
+
+
+  steps.forEach(function (step) {
+
+    step.addEventListener("click", function () {
+
+      // Remove active class from all steps
+      steps.forEach(function (item) {
+        item.classList.remove("active");
+      });
+
+
+      // Add active class to clicked step
+      this.classList.add("active");
+
+
+      // Get target section
+      const targetId = this.getAttribute("data-target");
+
+      const targetSection =
+        document.getElementById(targetId);
+
+
+      // Scroll to target section
+      if (targetSection) {
+
+        targetSection.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+
+      }
+
+    });
+
+  });
+
+
+  /*
+   * Automatically update active step
+   * while scrolling through the dashboard.
+   */
+
+  const sections = [
+    document.getElementById("importSection"),
+    document.getElementById("kpiSection"),
+    document.getElementById("visualSection")
+  ];
+
+
+  const observer = new IntersectionObserver(
+
+    function (entries) {
+
+      entries.forEach(function (entry) {
+
+        if (entry.isIntersecting) {
+
+          const currentId = entry.target.id;
+
+
+          steps.forEach(function (step) {
+
+            const targetId =
+              step.getAttribute("data-target");
+
+
+            step.classList.toggle(
+              "active",
+              targetId === currentId
+            );
+
+          });
+
+        }
+
+      });
+
+    },
+
+    {
+      threshold: 0.35
+    }
+
+  );
+
+
+  sections.forEach(function (section) {
+
+    if (section) {
+      observer.observe(section);
+    }
+
+  });
+
+});
+
+</script>
+
+
+</body>
+</html>
